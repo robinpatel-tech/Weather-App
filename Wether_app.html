@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather App</title>
+    <style>
+        body {
+           
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background-color: #f4f4f4;
+            padding: 20px;
+            background:url(wether.png)no-repeat center center fixed;
+            background-size: cover;
+            
+        }
+        .container {
+            /* background: white; */
+           
+            padding: 100px;
+           
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            max-width: 400px;
+            margin: auto;
+           /* background-color: rgb(207, 218, 218);*/
+            
+            h2
+            {
+              
+                font-size: 4rem;
+            }
+        }
+        input, button {
+            padding: 10px;
+            margin: 10px 0;
+        }
+        button {
+            cursor: pointer;
+            background: blue;
+            color: white;
+            border: none;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Weather App</h2>
+        <input type="text" id="location" placeholder="Enter location" />
+        <button onclick="getWeather()">Get Weather</button>
+        <h3 id="temperature"></h3>
+    </div>
+    <script>
+        async function getWeather() {
+            const location = document.getElementById('location').value;
+            if (!location) {
+                alert('Please enter a location');
+                return;
+            }
+            
+            const apiKey = '5c17e289b29343c3ab1130206250102';
+            const url = `http://api.weatherapi.com/v1/current.json?key=${apiKey}&q=${location}&aqi=yes`;
+            
+            try {
+                const response = await fetch(url);
+                const data = await response.json();
+                document.getElementById('temperature').innerText = `Temperature: ${data.current.temp_c}°C`;
+                document.getElementById('humidity').innerText = `Humidity: ${data.current.humidity}%`;
+                document.getElementById('rain').innerText = `Precipitation: ${data.current.precip_mm} mm`;
+                document.getElementById('air').innerText = `Air Quality: ${data.current.air_quality.pm2_5} PM2.5`;
+            } catch (error) {
+                alert('Failed to fetch weather data. Please try again.');
+            }
+        }
+    </script>
+</body>
+</html>
